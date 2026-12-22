@@ -1,0 +1,578 @@
+[
+  {
+    "guid": "dde58710-41cd-4306-dbfb-3fa90bb1d2dd",
+    "name": "raw_dde58710.bin",
+    "size": 501,
+    "sha256": "1f9bed5297317fe383c60adf35d4969becb4c79ea7bc0838852107a6dfa8ada9"
+  },
+  {
+    "guid": "fc510ee7-ffdc-11d4-bd41-0080c73c8881",
+    "name": "raw_fc510ee7.bin",
+    "size": 1616,
+    "sha256": "5f3abf4a102d4a5e3c1d3efc425456fe549595f2b00a02024f3bfa08320eeb35"
+  },
+  {
+    "guid": "a91d838e-a5fa-4138-825d-455e2303079e",
+    "name": "BDS_Menu.cfg",
+    "size": 2947,
+    "sha256": "b68f17fb0357c31c5ccb37a1abc90815982a6681193a943b1e27460a0197221d"
+  },
+  {
+    "guid": "a1e235de-e825-4591-9623-c43175811826",
+    "name": "SecParti.cfg",
+    "size": 4984,
+    "sha256": "6970a330bd67203e7d6c05046ad5bf2f2f5e15cb239bfbbe0f33a556339d1c5e"
+  },
+  {
+    "guid": "fc510ee7-ffdc-11d4-bd41-0080c73c8881",
+    "name": "raw_fc510ee7.bin",
+    "size": 1616,
+    "sha256": "5f3abf4a102d4a5e3c1d3efc425456fe549595f2b00a02024f3bfa08320eeb35"
+  },
+  {
+    "guid": "a91d838e-a5fa-4138-825d-455e23030794",
+    "name": "logo1.bmp",
+    "size": 48426,
+    "sha256": "d1dd9e5d98208b36ebe9f59a871445d3e2afe69bed610ce073218cb2b5a8ec5e"
+  },
+  {
+    "guid": "b4fedf4d-8a67-45ab-8131-fbcc321e146f",
+    "name": "Panel_b4fedf4d-8a67-45ab-8131-fbcc321e146f.xml",
+    "size": 6038,
+    "sha256": "66f4d6941d5f236f23346dc3ad39410477c23caec653204ea0b9de0a3f34f698"
+  },
+  {
+    "guid": "46636c0a-ab87-4d02-8031-62dddf7e12cd",
+    "name": "Panel_46636c0a-ab87-4d02-8031-62dddf7e12cd.xml",
+    "size": 3823,
+    "sha256": "615eb214c116f82189b02d6a63a82da333c819f5e8b6dbb56cc2a8ff78d39794"
+  },
+  {
+    "guid": "e3c1f108-c876-44b3-a2f0-44090d8e8443",
+    "name": "Panel_e3c1f108-c876-44b3-a2f0-44090d8e8443.xml",
+    "size": 12736,
+    "sha256": "1c6cf6e4532cc1f17f88a31c6a67a944593645609502d63043d6ce4459431ce7"
+  },
+  {
+    "guid": "5cebede2-4589-46f6-b584-23173c7ae138",
+    "name": "Panel_5cebede2-4589-46f6-b584-23173c7ae138.xml",
+    "size": 4438,
+    "sha256": "7a655d9173021623a9ba0a1d208e5c9eee7c8500501e523e0e4cdb5c6b19f48e"
+  },
+  {
+    "guid": "d0eee2b1-4c43-4dbb-ab80-d5dbfe688a46",
+    "name": "Panel_d0eee2b1-4c43-4dbb-ab80-d5dbfe688a46.xml",
+    "size": 5155,
+    "sha256": "fe72a593c6567015b5a6cfc7a2f37119f9bea097739a054f535a48f2b3b78a9e"
+  },
+  {
+    "guid": "c4fc5d74-e29e-4ae7-a754-f35c5e9e703b",
+    "name": "Panel_c4fc5d74-e29e-4ae7-a754-f35c5e9e703b.xml",
+    "size": 5668,
+    "sha256": "7aca54d187fe3fb262a6be746d2675d241211727b6013433cf6dae98610f2f96"
+  },
+  {
+    "guid": "0b0af12b-fdd5-47d1-82c4-6d0ddd8ce4c2",
+    "name": "Panel_0b0af12b-fdd5-47d1-82c4-6d0ddd8ce4c2.xml",
+    "size": 5911,
+    "sha256": "a45e023aedd86298abb5f99ec55a93914e4127ead8ef827278fcbb9768d7af31"
+  },
+  {
+    "guid": "94bf98f8-b71b-4676-97a7-cde898026f0f",
+    "name": "Panel_94bf98f8-b71b-4676-97a7-cde898026f0f.xml",
+    "size": 6342,
+    "sha256": "244e83b4783d446aa63d7f77cbd7199378fb5679d421d67a87c18c5e2c52d9ad"
+  },
+  {
+    "guid": "537d2d80-50f1-4530-ba50-8882d3291ac9",
+    "name": "Panel_537d2d80-50f1-4530-ba50-8882d3291ac9.xml",
+    "size": 4694,
+    "sha256": "cb224e36cfa6b8358cda7a309c0fbebe8df5dcb22d10cc8bbcd7009e10a5845e"
+  },
+  {
+    "guid": "c4804c9b-f528-452e-af13-3efca6ed4219",
+    "name": "Panel_c4804c9b-f528-452e-af13-3efca6ed4219.xml",
+    "size": 4701,
+    "sha256": "b6df7641403fc17bcafab7f98df0c18cdc5a206cdb6dcbf95d4b588908a692b9"
+  },
+  {
+    "guid": "81b1b590-0be6-4065-94df-593c907ada6f",
+    "name": "Panel_81b1b590-0be6-4065-94df-593c907ada6f.xml",
+    "size": 4701,
+    "sha256": "b6df7641403fc17bcafab7f98df0c18cdc5a206cdb6dcbf95d4b588908a692b9"
+  },
+  {
+    "guid": "1f1afe95-c0c2-4a6e-b7d4-2401328cbc23",
+    "name": "Panel_1f1afe95-c0c2-4a6e-b7d4-2401328cbc23.xml",
+    "size": 5108,
+    "sha256": "a0385e29399061143fd4b1501d2336b6bb63af451375be2d1746378f9116fda1"
+  },
+  {
+    "guid": "fb3d0bb0-457d-489a-94e6-10775884e601",
+    "name": "Panel_fb3d0bb0-457d-489a-94e6-10775884e601.xml",
+    "size": 4461,
+    "sha256": "cb7f06c230417e14954b18ab10108644342af4f1373909e8204761a2c3f65f4e"
+  },
+  {
+    "guid": "a55b9759-c2fa-4b49-8426-0eca7803adc6",
+    "name": "Panel_a55b9759-c2fa-4b49-8426-0eca7803adc6.xml",
+    "size": 3556,
+    "sha256": "10343fcdc3a2682c26ab4ff7e1c96342f1659cf17e39b6d710e88d0c9c4003be"
+  },
+  {
+    "guid": "67e024c9-886a-4c8c-b366-15106d740d21",
+    "name": "Panel_67e024c9-886a-4c8c-b366-15106d740d21.xml",
+    "size": 10010,
+    "sha256": "bc17cff16f3af55c68b7bc37512c713e40169166a7f6ef85ca235b5f060d503f"
+  },
+  {
+    "guid": "8612d2fb-7fc7-479e-833f-91028f691e5c",
+    "name": "raw_8612d2fb.xml",
+    "size": 588,
+    "sha256": "347bacb834d66b810b749cdf5abcc2eca8a6665fff033fa8816cc4228e9315ee"
+  },
+  {
+    "guid": "32491ffd-9e7f-4736-9b57-242e360789f2",
+    "name": "Panel_32491ffd-9e7f-4736-9b57-242e360789f2.xml",
+    "size": 9871,
+    "sha256": "d959b438ae5b3579deb989db2f4d2afe9dfcbe406ee44cdf54b135b2a7c9605e"
+  },
+  {
+    "guid": "be71899c-4836-480e-bd9d-a1371936774e",
+    "name": "Panel_be71899c-4836-480e-bd9d-a1371936774e.xml",
+    "size": 3854,
+    "sha256": "d64aa8e8418c1d211b8b7ede2daf1551cdca04a09582c9b4ef981f7805dcc32d"
+  },
+  {
+    "guid": "c39b63f5-22ad-4b93-b277-526e6110264a",
+    "name": "Panel_c39b63f5-22ad-4b93-b277-526e6110264a.xml",
+    "size": 3891,
+    "sha256": "154e1785aa57fc7255e01be2ba0eb64ec55d15d59a4b066f311c916c29845ac4"
+  },
+  {
+    "guid": "6810897b-b490-4695-8318-0a227b09ebea",
+    "name": "Panel_6810897b-b490-4695-8318-0a227b09ebea.xml",
+    "size": 5554,
+    "sha256": "ccf43d412a85116e9ccf948ce990f93f3b2aa1d489bb72d7a4b1fbdc7734c6dd"
+  },
+  {
+    "guid": "8f8e5eb8-771f-46fc-8a64-d7bd497a6aa6",
+    "name": "Panel_8f8e5eb8-771f-46fc-8a64-d7bd497a6aa6.xml",
+    "size": 6164,
+    "sha256": "cf0bd807921fcaa24112bc92ad991eb9a2be2cd5b69955021b776b09d194227e"
+  },
+  {
+    "guid": "f31bfcfc-7fb1-444b-86f2-8fb071b67037",
+    "name": "raw_f31bfcfc.xml",
+    "size": 588,
+    "sha256": "21c14133c7608ac7ece87a7ac2114175e651682691bb986e0da3557738315f9b"
+  },
+  {
+    "guid": "8c7c8d37-5a54-46b3-a2e4-58e842f2db9c",
+    "name": "raw_8c7c8d37.bin",
+    "size": 605,
+    "sha256": "fb5ace3451251ff05c51f1a2f083357f3cd8a37ae5ae23dc51ceaec43379cd23"
+  },
+  {
+    "guid": "a912ac5f-b005-4179-bb5b-cba564035e1b",
+    "name": "Panel_a912ac5f-b005-4179-bb5b-cba564035e1b.xml",
+    "size": 5457,
+    "sha256": "c5ace9b5dac8ae10e744679b4655ec8b6810587e761cd1e89f1bfaf419f646f3"
+  },
+  {
+    "guid": "866963a5-44ea-4cd9-b962-a898dc591266",
+    "name": "Panel_866963a5-44ea-4cd9-b962-a898dc591266.xml",
+    "size": 4788,
+    "sha256": "0675988f4fd0089c03b523ce8a6ceff7f9a66205b836714a5e40a3e463cf3f38"
+  },
+  {
+    "guid": "06ea4a94-c4c7-4fd5-b8ff-dbe312274ac3",
+    "name": "Panel_06ea4a94-c4c7-4fd5-b8ff-dbe312274ac3.xml",
+    "size": 11049,
+    "sha256": "3c659b20f4bee06b770ec16cdbadf1aaea09d58c28bbcd1a19e575ffb0a46303"
+  },
+  {
+    "guid": "6a88d9da-93df-42f1-972d-6d23d4b67002",
+    "name": "Panel_6a88d9da-93df-42f1-972d-6d23d4b67002.xml",
+    "size": 7907,
+    "sha256": "0fc683e50fe4256508bdc8c20900fa4a649e3a616b0f989e85dac476fb751864"
+  },
+  {
+    "guid": "7d36a875-1a33-4240-98b4-c292de3feb15",
+    "name": "Panel_7d36a875-1a33-4240-98b4-c292de3feb15.xml",
+    "size": 7919,
+    "sha256": "cf10fe3b552dda250ef4342612a7de7e74eba698d7dab3ce6dea59f89f22c388"
+  },
+  {
+    "guid": "8cae2c55-fc5a-410b-812b-8ca22f572f36",
+    "name": "Panel_truly_wqxga_dsc_cmd.xml",
+    "size": 3717,
+    "sha256": "7b5aea71b696ff734c3ee423f5e606a45b4c84e473e2cef2e07f110b182b48fc"
+  },
+  {
+    "guid": "13ac9dc9-0092-4374-ae1a-06ff35950fd0",
+    "name": "Panel_truly_wqxga_dsc_vid.xml",
+    "size": 4360,
+    "sha256": "5a391e5d3972dc8d122903829185d039616a238ecfd8e295ef7ba2df3c4b0ced"
+  },
+  {
+    "guid": "fc6315f9-f8fe-4222-a1e3-226df55d7592",
+    "name": "Panel_truly_wqxga_dual_cmd.xml",
+    "size": 3473,
+    "sha256": "8879bd430f61dfca666d65e712203a8eb04977822e86a36665bc388f1de84a17"
+  },
+  {
+    "guid": "95e7b040-26a2-4511-9abb-1d95d6da7082",
+    "name": "Panel_truly_wqxga_dual_vid.xml",
+    "size": 3975,
+    "sha256": "fd01b4abac0e88eb93e2edead53e4d5b610c1e574eacfd5bbba2a41e6b5fb40d"
+  },
+  {
+    "guid": "8bc595b7-391a-4a9a-8256-5b9983b30392",
+    "name": "Panel_sharp_4k_dsc_cmd.xml",
+    "size": 2711,
+    "sha256": "18a11e50eb1d7911b17ccc07b480bf5c7f6e1c28e3a461e21f5ca172c0720d3f"
+  },
+  {
+    "guid": "19b58acd-b1f8-4078-b9a5-a33584b680e2",
+    "name": "Panel_sharp_4k_dsc_vid.xml",
+    "size": 2628,
+    "sha256": "38917fed641d9647b751d6eaafd45198c012d4d43c94a7bb6226333525feb218"
+  },
+  {
+    "guid": "0ae323d6-2ebe-11e8-8349-9ba636a0d80c",
+    "name": "Panel_sharp_1080p_cmd.xml",
+    "size": 2157,
+    "sha256": "331988253f9be67d620299ddf5227aff7928bfe6cf420d75252310e7c72bd9fa"
+  },
+  {
+    "guid": "87273b42-311d-11e8-9324-dfb2dadfc3d1",
+    "name": "Panel_truly_1080p_cmd.xml",
+    "size": 3434,
+    "sha256": "c9c3870f2533b5f488c12cc6568d90a2bfbd923ccd8157ca5883d21318670432"
+  },
+  {
+    "guid": "bafd3200-311d-11e8-8651-0fb3cacf38fb",
+    "name": "Panel_truly_1080p_vid.xml",
+    "size": 3904,
+    "sha256": "d7f5ef1df35f03c027cae6ecf56a61178e3c7b2a8786593f7727c3df35d666c5"
+  },
+  {
+    "guid": "88ca5abf-d0ac-4093-a68c-0cfae1ef9635",
+    "name": "Panel_boe_amoled_wqhd_dsc_cmd.xml",
+    "size": 3043,
+    "sha256": "72b3b76be7a5a3f72e2f73f276e655744a16d5609b85ffe0e0da4b4482931f69"
+  },
+  {
+    "guid": "6523a5c9-91cb-45c0-a2dc-25997cf23369",
+    "name": "Panel_boe_amoled_wqhd_dsc_vid.xml",
+    "size": 2899,
+    "sha256": "8419fee454bf6f3d51e19ef7be59dc4ae2e97cade4344694702cee550953829e"
+  },
+  {
+    "guid": "d7170685-5965-4b44-9305-37cdb199b9be",
+    "name": "Panel_boe_amoled_fhd_dsc_cmd.xml",
+    "size": 2971,
+    "sha256": "ef479f6d5c9ba77573fc220d3af97464584b6c5f94c29fdfecdb9729502820c9"
+  },
+  {
+    "guid": "8f276ee4-e75e-4c3b-8bcc-c37771e26478",
+    "name": "Panel_nt36860_wqhd_dsc_cmd.xml",
+    "size": 4432,
+    "sha256": "053331ced3e3e92da8b8357d12084fa7bb81c2c525d5bc6528108696756468d9"
+  },
+  {
+    "guid": "6f2d4884-d8a0-11e9-af7a-d77b1fe990ec",
+    "name": "Panel_nt36860_wqhd_dsc_vid.xml",
+    "size": 4411,
+    "sha256": "3067d24617d067e55f28ec5e6deeca5d539407b5235f6764e561cf8d76f22935"
+  },
+  {
+    "guid": "81ce7295-491d-4e3f-aaa7-ab43fef2f615",
+    "name": "Panel_r66451_60hz_fhd_plus_dsc_cmd.xml",
+    "size": 3129,
+    "sha256": "9a01febe9c77d62a81d44e8cb9632c157fb0612adb4bdd34b2a34b992641c450"
+  },
+  {
+    "guid": "8297c793-9861-422c-9f67-d447af1ea812",
+    "name": "Panel_r66451_120hz_fhd_plus_dsc_cmd.xml",
+    "size": 3800,
+    "sha256": "590f2a03e2ba0a4c5cb552f899e8df9190599133f15eb0bc65accd7794548153"
+  },
+  {
+    "guid": "61156380-eb8a-4618-940f-ab9bdea1eec2",
+    "name": "Panel_r66451_120hz_fhd_plus_dsc_cmd_hdk.xml",
+    "size": 3808,
+    "sha256": "8fa1651ade08c01665a0a6aa107acbd039336315b8852992182fc4b7b8d607a3"
+  },
+  {
+    "guid": "44b09226-c2b4-45ed-aa6f-6686db103978",
+    "name": "Panel_r66451_120hz_fhd_plus_dsc_vid.xml",
+    "size": 3312,
+    "sha256": "eec1f54b31977830ac5401aa55903f578d32d8906e09e7762f6970aa54fc82a5"
+  },
+  {
+    "guid": "d3f8580c-ccb8-4804-bb03-776e7b542fc2",
+    "name": "Panel_secondary_truly_1080p_cmd.xml",
+    "size": 3324,
+    "sha256": "d7ec7b7c65bb7c25719596ba79d5b2549cfc697e36e8b7b6a9db2bcd9f2be387"
+  },
+  {
+    "guid": "d192fee9-6a04-4be8-abfe-5534e2b457ec",
+    "name": "Panel_secondary_truly_1080p_vid.xml",
+    "size": 3779,
+    "sha256": "989d4ae4c77b8919a18e63c6a5aa8176a98d2316362baa0e9e5a42d21e85d0a4"
+  },
+  {
+    "guid": "9874b60a-6b80-4d76-8eeb-7862c780ec03",
+    "name": "Panel_r66451_144hz_fhd_plus_dsc_cmd_cphy.xml",
+    "size": 3780,
+    "sha256": "4f9ff7b58433e0d2b5fc29776f9952f2667dfc2d0728b45cb89df1436c590140"
+  },
+  {
+    "guid": "bc28e12e-c7e0-47f9-bbf9-0b45ed6f4b18",
+    "name": "Panel_r66451_144hz_fhd_plus_dsc_vid_cphy.xml",
+    "size": 3829,
+    "sha256": "fc9bba76029ac56f490468155c2ec007bd167ea906e686af6f187cefb9f39033"
+  },
+  {
+    "guid": "637ad94d-7d9b-4d5f-b420-770b65becda8",
+    "name": "Panel_r66451_60hz_fhd_plus_dsc_vid.xml",
+    "size": 2747,
+    "sha256": "637bea0f03210b19020875f25aca226035e9c8ecc18f50fc4e75650ded898fc7"
+  },
+  {
+    "guid": "ae3f9548-010c-4aec-a9d2-4ae3e16d2f8b",
+    "name": "Panel_vtdr6130_144hz_fhd_plus_dsc_cmd.xml",
+    "size": 3815,
+    "sha256": "e62c4cf1a25a043cfbefa7efdfc935c3d73e0804fe6a7b36b82bb724924db5fb"
+  },
+  {
+    "guid": "12372575-2a07-4c4e-be92-6093a55fed33",
+    "name": "Panel_vtdr6130_144hz_fhd_plus_dsc_vid.xml",
+    "size": 3428,
+    "sha256": "d1fea1630560a61fde9dadaa19a01d5c81437a6b5cab251f0b4be968e4b5c70e"
+  },
+  {
+    "guid": "36630e03-0236-4983-abde-f982b23419fe",
+    "name": "Panel_vtdr6130_60hz_fhd_plus_dsc_cmd.xml",
+    "size": 3783,
+    "sha256": "4df258cec46eea819655969eb2babd9fc11bad90dd21b63c70171a5228cac038"
+  },
+  {
+    "guid": "573fa171-1d5c-4c12-bdc8-19dcefbbd483",
+    "name": "Panel_vtdr6130_60hz_fhd_plus_dsc_vid.xml",
+    "size": 3428,
+    "sha256": "6698b646aaf61f34383fa9b7c0f76e575c89bd131d5e90a2fcdf51ea0d7f445e"
+  },
+  {
+    "guid": "0a60af27-d18d-452f-bb8b-1a886f7f6ccc",
+    "name": "Panel_sharp_120hz_qhd_plus_dsc_cmd.xml",
+    "size": 5484,
+    "sha256": "2eb82782d6f84ec07be89fb5088415b377e40d40bbf57f315fb9203012667530"
+  },
+  {
+    "guid": "81466938-bb9e-43dc-a208-a41ba82a5861",
+    "name": "Panel_sharp_120hz_qhd_plus_dsc_vid.xml",
+    "size": 5342,
+    "sha256": "3828aaf3f0ab331b066f235040160ff7ffa13af22f640f3868d5635703c80eaa"
+  },
+  {
+    "guid": "23eb5e2d-4a4d-4b35-bb7b-be39d7ee440d",
+    "name": "Panel_secondary_vtdr6130_144hz_fhd_plus_dsc_cmd.xml",
+    "size": 3745,
+    "sha256": "70ca11002dee12fba441f360b637458dac1f5f6d3ded95997580b908f99b1bf5"
+  },
+  {
+    "guid": "a413f4e1-50fe-4848-82f1-efb814608221",
+    "name": "Panel_secondary_vtdr6130_144hz_fhd_plus_dsc_vid.xml",
+    "size": 3350,
+    "sha256": "84bc6be908c832597db1c53a3b9618e5147f3d01dfc6bbd8db3968068ca87c86"
+  },
+  {
+    "guid": "eb0a97f6-39db-41d4-9b3c-ca3badc144b4",
+    "name": "Panel_truly_wqxga_cmd_splitlink.xml",
+    "size": 3550,
+    "sha256": "226e0b5cb315e7685a4194d1bf37f5c56354f87a968afb669da621c4f79571f6"
+  },
+  {
+    "guid": "f4a245c8-940e-4523-a53b-82e3c8bc6970",
+    "name": "Panel_r66451_120hz_fhd_plus_dsc_cmd_demura.xml",
+    "size": 3964,
+    "sha256": "b97623267acd028cfd6edbbc2b17208df6ba6b617b97f658ca5a8b81731c41e6"
+  },
+  {
+    "guid": "3de03011-41e8-4353-a4e5-02721e71a0f4",
+    "name": "Panel_vtdr6130_144hz_fhd_plus_dsc_cmd_demura.xml",
+    "size": 3944,
+    "sha256": "ec58dc4cb2c64fc26b57c682918a2c82adff03e406c11ff4716d60e0c0fe63f0"
+  },
+  {
+    "guid": "0ef4d970-0b59-4af4-a8f7-f6a239eed792",
+    "name": "Panel_vtdr6130_144hz_fhd_plus_dsc_cmd_rfi.xml",
+    "size": 3783,
+    "sha256": "379985dfb58e827adea3f7fdaa7013435c236d987e243338aab1494726d5cedd"
+  },
+  {
+    "guid": "95fa1ab2-a4c8-4891-abd3-3de4bab07680",
+    "name": "Panel_rumi_cwb_vga_dsc_vid.xml",
+    "size": 2007,
+    "sha256": "ded37cb27c3d56a5107e8fa896b6f9f751ad57b66daca180dfc0fdff75582582"
+  },
+  {
+    "guid": "138816ef-44b3-4fa1-9f8c-ca23b0ac72cd",
+    "name": "Panel_vtdr6130_120hz_fhd_plus_dsc_cmd.xml",
+    "size": 3783,
+    "sha256": "1bd478c574a549df97ae18f96465d15810430b5f86bfdb40bb6a53b2a812aa2b"
+  },
+  {
+    "guid": "54603fd1-6cd3-469e-a2fb-d0759525c423",
+    "name": "Panel_vtdr6130_120hz_fhd_plus_dsc_vid.xml",
+    "size": 3428,
+    "sha256": "6e557288e5488602ba83f611d284c647f3de65c310e1cbc490a325fb96977d05"
+  },
+  {
+    "guid": "564f33fa-e572-4678-a575-af6ac20ed2bd",
+    "name": "Panel_nt37801_120hz_wqhd_plus_dsc_cmd.xml",
+    "size": 3250,
+    "sha256": "98ba788efb5f676350aed9bef7ce5acb734a34a44f8e65e505b54a479796ac94"
+  },
+  {
+    "guid": "939dfddf-82a2-459d-9e28-a38719b059b5",
+    "name": "Panel_nt37801_120hz_wqhd_plus_dsc_cmd_cphy.xml",
+    "size": 3332,
+    "sha256": "81ac772e4f237dc9afa266b4fbe9209554151c8fb66cee7f2eb8cdcc20f0e8ab"
+  },
+  {
+    "guid": "3d2431eb-ad6d-4753-b13c-26d4e7789a2e",
+    "name": "Panel_nt37801_120hz_wqhd_plus_dsc_vid.xml",
+    "size": 3233,
+    "sha256": "0307e06dec7e4275e1c4fd08b61a8c897989c1719dc2c4ab3bea5acab18b9c54"
+  },
+  {
+    "guid": "059bcc95-f398-411d-950d-02fd9f224755",
+    "name": "Panel_nt37801_120hz_wqhd_plus_dsc_vid_cphy.xml",
+    "size": 3277,
+    "sha256": "ebadb56c7413defe37625901f9036f2171d36d601c2dd5506aa4700d6853a7f0"
+  },
+  {
+    "guid": "019f1d56-bf74-49a3-9918-0e8125e101d2",
+    "name": "Panel_sec_nt37801_120hz_wqhd_plus_dsc_cmd.xml",
+    "size": 3114,
+    "sha256": "99fa8e0557d132de166500e1b30cfdfc2b1333081083c425c262cd7943c08514"
+  },
+  {
+    "guid": "2615fb61-d05f-4c8f-a721-a2eece2cb4c9",
+    "name": "Panel_nt37801_10bit_wqhd_plus_dsc_vid.xml",
+    "size": 3180,
+    "sha256": "8135f941e671cb2cc5db6b696c6f1705548d0d9841bf9f3070b2c7e72022e0fd"
+  },
+  {
+    "guid": "109e1aff-d049-4fb5-a072-c46b42ee19a2",
+    "name": "Panel_nt37801_10bit_wqhd_plus_dsc_cmd.xml",
+    "size": 3265,
+    "sha256": "96b7576118837adbd230633392613ff49f6322a5b93eb108c12781a7c661ba78"
+  },
+  {
+    "guid": "d8dfd1c2-ca91-4326-8523-80485ae1736b",
+    "name": "Panel_nt37801_120hz_fhd_plus_dsc_cmd.xml",
+    "size": 3348,
+    "sha256": "03b6f15171543543c153c58759cd8faa88a327d93ecf592dbf4b7904868174a0"
+  },
+  {
+    "guid": "ffc7b4c7-d596-4e18-bf65-69033eb1950c",
+    "name": "Panel_nt37801_120hz_wqhd_plus_dsc_cmd_spr.xml",
+    "size": 3434,
+    "sha256": "898df696df26c39a6e91691e51e2ab04967ad945ba714e60e213f005020baf3f"
+  },
+  {
+    "guid": "f9e32994-8af4-4eac-a863-825dc36b978d",
+    "name": "Panel_nt37801_120hz_wqhd_plus_dsc_cmd_cphy_demura.xml",
+    "size": 3397,
+    "sha256": "716e4e3e125e7be4d7a3c59c30f9205e91ad5e826c5816d89d6b61c32fa7f987"
+  },
+  {
+    "guid": "3a712e44-c2a4-4d36-95ac-81b3a4505aa4",
+    "name": "Panel_nt37801_120hz_wqhd_plus_dsc_vid_cphy_demura.xml",
+    "size": 3342,
+    "sha256": "bb45bc6d7c6f96d9b385acac284345304a22fd966c542bbfc500eeadf0499345"
+  },
+  {
+    "guid": "f2289587-6d5c-4b42-9596-87188499d6df",
+    "name": "Panel_nt37801_120hz_wqhd_plus_dsc_cmd_demura.xml",
+    "size": 3315,
+    "sha256": "bf24b8e8f30a779eb4f8b3b8ef6731128a82d2a09a94f01a45aee6e08bac1898"
+  },
+  {
+    "guid": "1b41cb60-08eb-45be-9609-7c95a97d81f4",
+    "name": "Panel_nt37801_120hz_wqhd_plus_dsc_vid_demura.xml",
+    "size": 3298,
+    "sha256": "f5efb18846c09f128429599f0078aac4efd35e885bcf70a9f09b8b691c6cb6ae"
+  },
+  {
+    "guid": "2ecfb0af-93af-4a3b-b420-43d46f77df54",
+    "name": "Panel_sec_nt37801_120hz_wqhd_plus_dsc_vid.xml",
+    "size": 3097,
+    "sha256": "293ca4a9a5526a00b99807bdec7e39fc18ce3d8d254a5cc1c77dd00081411462"
+  },
+  {
+    "guid": "e4e05d69-1b86-4ff1-aab4-f6c570ce0870",
+    "name": "Panel_nt37801_120hz_wqhd_plus_dsc_vid_spr.xml",
+    "size": 3416,
+    "sha256": "6b1fa56137696290d6cc6dbe1ba946a294a5862b612065efae7ae5e2e2336372"
+  },
+  {
+    "guid": "61d46807-762f-48d8-a4f0-147bff0f4084",
+    "name": "Panel_nt37801_120hz_wqhd_plus_dsc_cmd_demura_nspr.xml",
+    "size": 3499,
+    "sha256": "47d871c8f04561e832a5af3f02c6e823181770c11bd6cbc66f808354cf331847"
+  },
+  {
+    "guid": "359cb564-3576-4b6b-ab0c-6389b47ecf08",
+    "name": "Panel_nt37801_120hz_wqhd_plus_dsc_vid_demura_nspr.xml",
+    "size": 3482,
+    "sha256": "3819bd99b3f67bba785fce0ec752bbeb8b23236323280b7b04f64d58396ab6b7"
+  },
+  {
+    "guid": "37444ede-bfb1-408e-bb28-2547d983a35e",
+    "name": "Panel_sec_nt37801_120hz_wqhd_plus_dsc_cmd_nspr.xml",
+    "size": 3394,
+    "sha256": "a7effcdd066dcf7fc07d75e041ecfe53e94837e3d53d7553c92d3ea81228ebfd"
+  },
+  {
+    "guid": "94853d8d-4776-45d7-b7b2-11714b0763a0",
+    "name": "Panel_sec_nt37801_120hz_wqhd_plus_dsc_vid_nspr.xml",
+    "size": 3393,
+    "sha256": "3d55f1a7713f10d1daca48f3de6ee935d02452bbc54ad55aef5dbf50735a6c46"
+  },
+  {
+    "guid": "2556dae8-93e4-4fdf-b00c-1d9b3ecbd0c1",
+    "name": "Panel_sec_vtdr6130_144hz_fhd_plus_dsc_vid_rfi.xml",
+    "size": 3429,
+    "sha256": "87c551b4556c4a5dee68626f55025f9c6de948c2886c4050ea556b08caff30dd"
+  },
+  {
+    "guid": "b037099a-8076-4240-869f-3c3fa45f22bd",
+    "name": "Panel_sec_vtdr6130_144hz_fhd_plus_dsc_cmd_rfi.xml",
+    "size": 3822,
+    "sha256": "b7a89a03c97892f0f2f2209e4d3e60a75226452d2bf44bfd3bcd46645db04efe"
+  },
+  {
+    "guid": "81d00687-181b-4b23-a1cc-85fe6b9e25e6",
+    "name": "Panel_sharp_120hz_qhdpipe_plus_dsc_vid.xml",
+    "size": 5449,
+    "sha256": "3c8e9764ebe6b998bd7ae2cb21361b777bd3d1a925291133e68916a99d6df9be"
+  },
+  {
+    "guid": "03e9256f-e621-48d8-8576-7e3b4fcf2d41",
+    "name": "PanelSimConfig.csv",
+    "size": 3826,
+    "sha256": "57f2cc7be21206ee72e252a23de5eb9591168bd44840ba6e45814d9cd436850f"
+  },
+  {
+    "guid": "21e9bdd9-6c3f-4f10-84a5-bbec322741f1",
+    "name": "uefipil.cfg",
+    "size": 394,
+    "sha256": "2b5cb6245f36fe09eebd50d119c6ab54416f33649cae47f252e0fc365d425b28"
+  }
+]

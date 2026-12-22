@@ -1,0 +1,112 @@
+{
+  "_status": "WIP_DRAFT: 已完成 RMX5090_16.0.3.500(CN01) 原厂分区只读勘察（survey_piloti/firmware_survey.json），设备目录已从原厂 uefi_a.img/xbl_config_a.img/vendor_boot_a.img 自动生成并补全。7 个关键 DXE 共 17 个补丁位（QcomChargerDxeLA 6 / SPMIDxe 2 / ClockDxe 1 / QcomWDogDxe 1 / UsbConfigDxe 2 / UFSDxe 3 / PmicDxe 2，均经参考机型对照+反汇编+.reloc 校验+官方 clang 编码验证）已写入 verify.dxe_binary_patches，对应 .efi 已打入 Device/realme-piloti，状态仍为 CANDIDATE_DRAFT（未经构建/实机验证）。待编译后运行 verify_rebuilt_images.py 确认 ALL VERIFICATION CHECKS PASSED，并通过 fastboot boot 实机验证，才可删除 _status 并开启 release.generate_update_json。路线待定：目标为类似 8E5 假回锁的 green/locked 效果，SM8750 需走 NO_AVB 路径（supports_no_avb=true 且原厂 ABL 允许以 NO_AVB 移交）；若欧加原厂 ABL 封锁 TZ 导致 NO_AVB 不可行，则仅能保持 supports_no_avb=false 的 AVB2 透传(orange)。",
+  "soc": "sm8750",
+  "silicon": "Sm8750",
+  "device": "realme-piloti",
+  "product_tag": "PILOTI",
+  "aliases": ["piloti", "RMX5090", "RE602CL1", "realme GT7 Pro Racing", "真我 GT7 Pro 竞速版", "realme-piloti"],
+  "package": "PakalaPkg",
+  "platform_build_script": "Platforms/PakalaPkg/PlatformBuildNoSb.py",
+  "fd_filename": "SM8750_EFI.fd",
+  "silicon_seed_from": "Silicon/QC/Sm8850/QcomPkg",
+  "extra_submodules": [],
+  "bootshim": {
+    "mode": "default",
+    "uefi_base": "0xFF300000",
+    "uefi_size": "0x00400000",
+    "custom_src": null
+  },
+  "bootimg": {
+    "header_version": 4,
+    "pagesize": 4096,
+    "os_version": "16.0.0",
+    "os_patch_level": "2025-06-01",
+    "payload_mode": "postbuild_bootpayload",
+    "append_dtb": null,
+    "output_image_name": "uefi_piloti_nosb_v4.img",
+    "intermediate_fd_name": "SM8750_EFI_PILOTI_NOSB.fd",
+    "intermediate_dtb": {
+      "src": "Platforms/PakalaPkg/Device/realme-piloti/DeviceTreeBlob/Android/android-piloti.dtb",
+      "dst": "piloti_sm8750.dtb"
+    }
+  },
+  "oem_profile": {
+    "library": "null",
+    "has_oemowninfo": false,
+    "has_rpmb_region": false,
+    "has_boardid_dxe": false,
+    "has_bl_unlock_sn": false,
+    "wifi_only_no_imei": false,
+    "fastboot_hotkey": "vol_down",
+    "boot_hw_wdog_guard": true,
+    "supports_no_avb": false,
+    "has_dataext": false
+  },
+  "verify": {
+    "expected_resolution": [1264, 2780],
+    "smbios_tokens": ["realme", "RMX5090", "piloti"],
+    "abl_product": "piloti",
+    "banner_model": "realme GT7 Pro 竞速版",
+    "local_extracted_dir": null,
+    "omitted_dxe_guids": [
+      "7942a7eb-b7d5-4e2e-b908-831e4de55b58",
+      "1c04f529-0612-4319-9315-b2e75c16810a"
+    ],
+    "required_dxe_guids": {},
+    "required_raw_files": [],
+    "apriori_order": [],
+    "dxe_binary_patches": {
+      "QcomChargerDxeLA": [
+        ["0x5338", "096a9852"],
+        ["0x5340", "690200b9"],
+        ["0x5344", "f4031faa"],
+        ["0x5348", "40000014"],
+        ["0xF7A8", "e0031faa"],
+        ["0xF7B0", "28038052"]
+      ],
+      "SPMIDxe": [
+        ["0x157C", "00008052c0035fd6"],
+        ["0x2DA8", "00008052c0035fd6"]
+      ],
+      "ClockDxe": [
+        ["0x40C4", "13000014"]
+      ],
+      "QcomWDogDxe": [
+        ["0x22EC", "00008052c0035fd6"]
+      ],
+      "UsbConfigDxe": [
+        ["0x3F9C", "6e000014"],
+        ["0x4BB0", "09000014"]
+      ],
+      "UFSDxe": [
+        ["0xA998", "210080d2cd050094"],
+        ["0x114C4", "e00313aa0100805281fcff9703000014"],
+        ["0x1AF88", "00008052c0035fd6"]
+      ],
+      "PmicDxe": [
+        ["0x1ACFC", "00008052c0035fd6"],
+        ["0x24A3C", "00008052c0035fd6"]
+      ]
+    },
+    "memory_map_checks": [
+      {"name": "Global SYNC", "addr": "0x82600000", "length": "0x00100000"},
+      {"name": "Display Demura", "addr": "0xA3500000", "length": "0x02C80000"},
+      {"name": "FD Reserved I", "addr": "0xA7000000", "length": "0x00400000"},
+      {"name": "UEFI Stack", "addr": "0xA760D000", "length": "0x00040000"},
+      {"name": "DBI Dump", "addr": "0xB81C0000", "length": "0x05770000"},
+      {"name": "DXE Heap", "addr": "0xBE360000", "length": "0x19CA0000"},
+      {"name": "Kernel Log", "addr": "0xF3000000", "length": "0x00200000"},
+      {"name": "Display Reserved", "addr": "0xFC800000", "length": "0x02B00000"},
+      {"name": "UEFI FD", "addr": "0xFF300000", "length": "0x00400000"}
+    ],
+    "sec_finder_token": "PakalaSecFinder",
+    "dload_cookie_addr": "0x01FD9000",
+    "check_bds_linuxloader_only": true,
+    "check_sec_finder_unit": false,
+    "check_gpt4_templates": false
+  },
+  "release": {
+    "include_gpt_tool": false,
+    "generate_update_json": false
+  }
+}
