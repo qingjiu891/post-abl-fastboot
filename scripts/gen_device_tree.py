@@ -464,6 +464,45 @@ def main() -> int:
         (linux_dtb_dir / f"linux-{suffix}.dtb").write_bytes(ref_linux_dtb.read_bytes())
     print("  ACPI DSDT + Linux placeholder DTB staged")
 
+    # OPLUS-specific drivers required by realme/OnePlus stock DXEs.
+    # ButtonsDxe locates the "oplus security protocol" installed by
+    # OplusSecurityDxe; without it ButtonsInit returns EFI_NOT_FOUND and all
+    # physical menu keys are dead. The reference xiaomi devices do not ship
+    # these, so keep them explicitly from the target firmware.
+    OPLUS_DRIVERS = ("OplusSecurityDxe",)
+    for drv in OPLUS_DRIVERS:
+        match = next((e for e in entries
+                      if (e.get("pdb") or "").replace("\\", "/").split("/")[-1]
+                      == drv + ".dll"), None)
+        if match is None:
+            continue
+        dd = drivers_root / drv
+        dd.mkdir(parents=True, exist_ok=True)
+        pe = next((b for st, b in match["sections"] if st in (0x10, 0x12)), None)
+        dep = next((b for st, b in match["sections"] if st == 0x13), None)
+        if pe:
+            (dd / f"{drv}.efi").write_bytes(pe)
+        if dep:
+            (dd / f"{drv}.depex").write_bytes(dep)
+        inf = (
+            "[Defines]\n  INF_VERSION    = 0x0001001B\n"
+            f"  BASE_NAME      = {drv}\n"
+            f"  FILE_GUID      = {match['guid'].upper()}\n"
+            "  MODULE_TYPE    = DXE_DRIVER\n  VERSION_STRING = 1.0\n"
+            "  ENTRY_POINT    = EfiEntry\n\n[Binaries.AARCH64]\n"
+            f"   DXE_DEPEX|{drv}.depex|*\n   PE32|{drv}.efi|*\n\n[Depex]\n  TRUE\n")
+        (dd / f"{drv}.inf").write_text(inf, encoding="utf-8", newline="\n")
+        rel = f"$(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/{drv}/{drv}.inf"
+        for inc_name in ("APRIORI.inc", "DXE.dsc.inc", "DXE.inc"):
+            ip = out / inc_name
+            lines = ip.read_text(encoding="utf-8").splitlines()
+            if not any(rel in ln for ln in lines):
+                idx = next((i for i, ln in enumerate(lines)
+                            if "ButtonsDxe/ButtonsDxe.inf" in ln), len(lines))
+                lines.insert(idx, ("  INF " if inc_name != "DXE.dsc.inc" else "  ") + rel)
+                ip.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        print(f"  OPLUS driver kept: {drv}")
+
     print(f"Generated device tree at {out}")
     print(f"  drivers: {len(written)}  rawfiles: {len(list(raw_root.iterdir()))}")
     print(f"  APRIORI lines: {len(apr_lines)}")
