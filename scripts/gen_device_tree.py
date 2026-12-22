@@ -465,14 +465,11 @@ def main() -> int:
     print("  ACPI DSDT + Linux placeholder DTB staged")
 
     # OPLUS-specific drivers required by realme/OnePlus stock DXEs.
-    # ButtonsDxe's ButtonsInit silently returns EFI_NOT_FOUND when the
-    # "oplus project protocol" (903C579D-EBDE-19E0-39A7-43B95FA73F91) is
-    # missing. That protocol is installed by OplusProject via
-    # InstallMultipleProtocolInterfaces (gBS+0x148); OplusSecurityDxe is
-    # kept alongside it for the stock OPLUS security stack. The reference
-    # xiaomi devices do not ship these, so keep them explicitly from the
-    # target firmware.
-    OPLUS_DRIVERS = ("OplusSecurityDxe", "OplusProject")
+    # ButtonsDxe locates the "oplus security protocol" installed by
+    # OplusSecurityDxe; without it ButtonsInit returns EFI_NOT_FOUND and all
+    # physical menu keys are dead. The reference xiaomi devices do not ship
+    # these, so keep them explicitly from the target firmware.
+    OPLUS_DRIVERS = ("OplusSecurityDxe",)
     for drv in OPLUS_DRIVERS:
         match = next((e for e in entries
                       if (e.get("pdb") or "").replace("\\", "/").split("/")[-1]
@@ -485,10 +482,6 @@ def main() -> int:
         dep = next((b for st, b in match["sections"] if st == 0x13), None)
         if pe:
             (dd / f"{drv}.efi").write_bytes(pe)
-        # OplusProject's stock DEPEX requires a GUID that no UEFI driver in
-        # this firmware installs; use TRUE so its own entry point decides.
-        if drv == "OplusProject":
-            dep = b"\x06\x08"
         if dep:
             (dd / f"{drv}.depex").write_bytes(dep)
         inf = (
