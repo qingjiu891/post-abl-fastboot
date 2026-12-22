@@ -763,6 +763,51 @@ AppendBootConfigBlob (
 }
 
 STATIC VOID
+StripBootConfigKey (
+  IN OUT CHAR8       *Buf,
+  IN OUT UINTN       *Len,
+  IN     CONST CHAR8 *Key
+  )
+{
+  UINTN Pos = 0;
+  UINTN Out = 0;
+  UINTN KeyLen = AsciiStrLen (Key);
+
+  if (Buf == NULL || Len == NULL || KeyLen == 0) {
+    return;
+  }
+  while (Pos < *Len) {
+    UINTN End = Pos;
+    UINTN LineLen;
+    UINTN KLen = 0;
+    UINTN AddLen;
+
+    while (End < *Len && Buf[End] != '\n') {
+      End++;
+    }
+    LineLen = End - Pos;
+    while (KLen < LineLen && Buf[Pos + KLen] != '=' &&
+           Buf[Pos + KLen] != ':') {
+      KLen++;
+    }
+    while (KLen > 0 && (Buf[Pos + KLen - 1] == ' ' ||
+                        Buf[Pos + KLen - 1] == '\t')) {
+      KLen--;
+    }
+    AddLen = LineLen + ((End < *Len) ? 1U : 0U);
+    if (!(KLen == KeyLen && CompareMem (Buf + Pos, Key, KeyLen) == 0)) {
+      if (Out != Pos) {
+        CopyMem (Buf + Out, Buf + Pos, AddLen);
+      }
+      Out += AddLen;
+    }
+    Pos = (End < *Len) ? (End + 1) : *Len;
+  }
+  Buf[Out] = '\0';
+  *Len = Out;
+}
+
+STATIC VOID
 SetLinuxBootCpu (UINT32 BootCpu)
 {
   EFI_STATUS Status;
@@ -3410,6 +3455,53 @@ LoadAddrAndDTUpdate (BootInfo *Info, BootParamlist *BootParamlistPtr)
       AppendBootConfigBlob (MergedBc, MaxMergedLen, &MergedLen,
                             mStockAblBootConfig, mStockAblBootConfigLen,
                             Info->BootIntoRecovery);
+
+      if (FixedPcdGetBool (PcdPablNoAvbSupported) &&
+          IsStockAblUnlockedHandoff ()) {
+        STATIC CONST CHAR8 * CONST GreenVbProps[] = {
+          "androidboot.verifiedbootstate=green",
+          "androidboot.keymaster=1",
+          "androidboot.vbmeta.device_state=locked",
+          "androidboot.vbmeta.avb_version=1.2",
+          "androidboot.vbmeta.hash_alg=sha256",
+        };
+        UINT8 VbhDigest[32];
+        UINT32 VbmetaSize = 0;
+
+        StripBootConfigKey (MergedBc, &MergedLen,
+                            "androidboot.verifiedbootstate");
+        StripBootConfigKey (MergedBc, &MergedLen,
+                            "androidboot.vbmeta.device_state");
+        for (UINTN Idx = 0; Idx < ARRAY_SIZE (GreenVbProps); Idx++) {
+          AppendBootConfigLineIfUnique (MergedBc, MaxMergedLen, &MergedLen,
+                                        GreenVbProps[Idx],
+                                        AsciiStrLen (GreenVbProps[Idx]),
+                                        FALSE);
+        }
+        if (GetNoAvbProvisionedVbmetaDigest (VbhDigest, &VbmetaSize)) {
+          CHAR8 SizeLine[64];
+          CHAR8 DigestLine[128];
+          UINTN CurPos;
+
+          AsciiSPrint (SizeLine, sizeof (SizeLine),
+                       "androidboot.vbmeta.size=%u", VbmetaSize);
+          AppendBootConfigLineIfUnique (MergedBc, MaxMergedLen, &MergedLen,
+                                        SizeLine, AsciiStrLen (SizeLine), FALSE);
+          AsciiSPrint (DigestLine, sizeof (DigestLine),
+                       "androidboot.vbmeta.digest=");
+          CurPos = AsciiStrLen (DigestLine);
+          for (UINTN Idx = 0;
+               Idx < sizeof (VbhDigest) && (CurPos + 3U) <= sizeof (DigestLine);
+               Idx++) {
+            AsciiSPrint (DigestLine + CurPos, sizeof (DigestLine) - CurPos,
+                         "%02x", VbhDigest[Idx]);
+            CurPos += 2U;
+          }
+          AppendBootConfigLineIfUnique (MergedBc, MaxMergedLen, &MergedLen,
+                                        DigestLine, AsciiStrLen (DigestLine),
+                                        FALSE);
+        }
+      }
 
       if (!Info->BootIntoRecovery) {
         CONST CHAR8 *ForceNormal = "androidboot.force_normal_boot=1";

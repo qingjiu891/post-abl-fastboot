@@ -1772,11 +1772,21 @@ LoadImageAvb2Passthrough (BootInfo *Info)
   CHAR8 *SystemPath = NULL;
   UINT32 SystemPathLen = 0;
 
+  VOID *OrigBootBuf = Info->Images[0].ImageBuffer;
+  UINTN OrigBootSize = Info->Images[0].ImageSize;
+
   Info->HasPvmFw = FALSE;
   Info->PvmFwSizeActual = 0;
 
   GUARD (VBAllocateCmdLine (Info));
   GUARD (LoadImageNoAuth (Info));
+
+  if (FixedPcdGetBool (PcdPablNoAvbSupported) &&
+      IsStockAblUnlockedHandoff ()) {
+    DEBUG ((EFI_D_ERROR,
+            "AVB2 Passthrough: injecting GREEN/Locked KeyMint RoT/BootState/FRS/Milestone\n"));
+    ProvisionKeyMintForNoAvb (Info, OrigBootBuf, OrigBootSize);
+  }
 
   DEBUG ((EFI_D_ERROR,
           "AVB2 Passthrough: loaded %u images (skipping KeyMint/SPU/FRS/Milestone; StockABL VB=%u unlocked=%u)\n",
