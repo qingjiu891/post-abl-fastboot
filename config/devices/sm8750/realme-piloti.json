@@ -4,7 +4,14 @@
   "silicon": "Sm8750",
   "device": "realme-piloti",
   "product_tag": "PILOTI",
-  "aliases": ["piloti", "RMX5090", "RE602CL1", "realme GT7 Pro Racing", "真我 GT7 Pro 竞速版", "realme-piloti"],
+  "aliases": [
+    "piloti",
+    "RMX5090",
+    "RE602CL1",
+    "realme GT7 Pro Racing",
+    "真我 GT7 Pro 竞速版",
+    "realme-piloti"
+  ],
   "package": "PakalaPkg",
   "platform_build_script": "Platforms/PakalaPkg/PlatformBuildNoSb.py",
   "fd_filename": "SM8750_EFI.fd",
@@ -43,10 +50,17 @@
     "has_dataext": false
   },
   "verify": {
-    "expected_resolution": [1264, 2780],
-    "smbios_tokens": ["realme", "RMX5090", "piloti"],
+    "expected_resolution": [
+      1264,
+      2780
+    ],
+    "smbios_tokens": [
+      "realme",
+      "RMX5090",
+      "piloti"
+    ],
     "abl_product": "piloti",
-    "banner_model": "realme GT7 Pro 竞速版",
+    "banner_model": "RMX5090",
     "local_extracted_dir": null,
     "omitted_dxe_guids": [
       "7942a7eb-b7d5-4e2e-b908-831e4de55b58",
@@ -57,47 +71,134 @@
     "apriori_order": [],
     "dxe_binary_patches": {
       "QcomChargerDxeLA": [
-        ["0x5338", "096a9852"],
-        ["0x5340", "690200b9"],
-        ["0x5344", "f4031faa"],
-        ["0x5348", "40000014"],
-        ["0xF7A8", "e0031faa"],
-        ["0xF7B0", "28038052"]
+        [
+          "0x5338",
+          "096a9852"
+        ],
+        [
+          "0x5340",
+          "690200b9"
+        ],
+        [
+          "0x5344",
+          "f4031faa"
+        ],
+        [
+          "0x5348",
+          "40000014"
+        ],
+        [
+          "0xF7A8",
+          "e0031faa"
+        ],
+        [
+          "0xF7B0",
+          "28038052"
+        ]
       ],
       "SPMIDxe": [
-        ["0x157C", "00008052c0035fd6"],
-        ["0x2DA8", "00008052c0035fd6"]
+        [
+          "0x157C",
+          "00008052c0035fd6"
+        ],
+        [
+          "0x2DA8",
+          "00008052c0035fd6"
+        ]
       ],
       "ClockDxe": [
-        ["0x40C4", "13000014"]
+        [
+          "0x40C4",
+          "13000014"
+        ]
       ],
       "QcomWDogDxe": [
-        ["0x22EC", "00008052c0035fd6"]
+        [
+          "0x22EC",
+          "00008052c0035fd6"
+        ]
       ],
       "UsbConfigDxe": [
-        ["0x3F9C", "6e000014"],
-        ["0x4BB0", "09000014"]
+        [
+          "0x3F9C",
+          "6e000014"
+        ],
+        [
+          "0x4BB0",
+          "09000014"
+        ]
       ],
       "UFSDxe": [
-        ["0xA998", "210080d2cd050094"],
-        ["0x114C4", "e00313aa0100805281fcff9703000014"],
-        ["0x1AF88", "00008052c0035fd6"]
+        [
+          "0xA998",
+          "210080d2cd050094"
+        ],
+        [
+          "0x114C4",
+          "e00313aa0100805281fcff9703000014"
+        ],
+        [
+          "0x1AF88",
+          "00008052c0035fd6"
+        ]
       ],
       "PmicDxe": [
-        ["0x1ACFC", "00008052c0035fd6"],
-        ["0x24A3C", "00008052c0035fd6"]
+        [
+          "0x1ACFC",
+          "00008052c0035fd6"
+        ],
+        [
+          "0x24A3C",
+          "00008052c0035fd6"
+        ]
       ]
     },
     "memory_map_checks": [
-      {"name": "Global SYNC", "addr": "0x82600000", "length": "0x00100000"},
-      {"name": "Display Demura", "addr": "0xA3500000", "length": "0x02C80000"},
-      {"name": "FD Reserved I", "addr": "0xA7000000", "length": "0x00400000"},
-      {"name": "UEFI Stack", "addr": "0xA760D000", "length": "0x00040000"},
-      {"name": "DBI Dump", "addr": "0xB81C0000", "length": "0x05770000"},
-      {"name": "DXE Heap", "addr": "0xBE360000", "length": "0x19CA0000"},
-      {"name": "Kernel Log", "addr": "0xF3000000", "length": "0x00200000"},
-      {"name": "Display Reserved", "addr": "0xFC800000", "length": "0x02B00000"},
-      {"name": "UEFI FD", "addr": "0xFF300000", "length": "0x00400000"}
+      {
+        "name": "Global SYNC",
+        "addr": "0x82600000",
+        "length": "0x00100000"
+      },
+      {
+        "name": "Display Demura",
+        "addr": "0xA3500000",
+        "length": "0x02C80000"
+      },
+      {
+        "name": "FD Reserved I",
+        "addr": "0xA7000000",
+        "length": "0x00400000"
+      },
+      {
+        "name": "UEFI Stack",
+        "addr": "0xA760D000",
+        "length": "0x00040000"
+      },
+      {
+        "name": "DBI Dump",
+        "addr": "0xB81C0000",
+        "length": "0x05770000"
+      },
+      {
+        "name": "DXE Heap",
+        "addr": "0xBE360000",
+        "length": "0x19CA0000"
+      },
+      {
+        "name": "Kernel Log",
+        "addr": "0xF3000000",
+        "length": "0x00200000"
+      },
+      {
+        "name": "Display Reserved",
+        "addr": "0xFC800000",
+        "length": "0x02B00000"
+      },
+      {
+        "name": "UEFI FD",
+        "addr": "0xFF300000",
+        "length": "0x00400000"
+      }
     ],
     "sec_finder_token": "PakalaSecFinder",
     "dload_cookie_addr": "0x01FD9000",
