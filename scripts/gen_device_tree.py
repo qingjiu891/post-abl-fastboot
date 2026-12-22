@@ -503,6 +503,19 @@ def main() -> int:
                 ip.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
         print(f"  OPLUS driver kept: {drv}")
 
+    # Stock realme ButtonsDxe (a2bb8061...) locates the OPLUS project
+    # protocol 903C579D-EBDE-19E0-39A7-43B95FA73F91 installed by
+    # OplusProject, which is unavailable/hangs in PABL-FB. The Qualcomm
+    # common ButtonsDxe (966d5158...) has the same FFS FILE_GUID and DEPEX,
+    # and only needs the standard PmicGpio/TLMM/PmicPON protocols.
+    stock_buttons = drivers_root / "ButtonsDxe" / "ButtonsDxe.efi"
+    common_buttons = (ROOT / "src_overlay" / "Platforms" / "PakalaPkg" / "Device"
+                      / "xiaomi-dada" / "Binaries" / "QcomPkg" / "Drivers"
+                      / "ButtonsDxe" / "ButtonsDxe.efi")
+    if stock_buttons.exists() and common_buttons.exists():
+        stock_buttons.write_bytes(common_buttons.read_bytes())
+        print("  ButtonsDxe replaced with Qualcomm common build (no OplusProject dependency)")
+
     print(f"Generated device tree at {out}")
     print(f"  drivers: {len(written)}  rawfiles: {len(list(raw_root.iterdir()))}")
     print(f"  APRIORI lines: {len(apr_lines)}")
