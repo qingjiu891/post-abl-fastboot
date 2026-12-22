@@ -571,7 +571,13 @@ LinuxLoaderEntry (IN EFI_HANDLE ImageHandle, IN EFI_SYSTEM_TABLE *SystemTable)
 
   switch (BootReason) {
   case FASTBOOT_MODE:
-    BootIntoFastboot = TRUE;
+    /* Bring-up aid: an explicit one-shot Android/ESP request stored in misc
+       overrides the "entered fastboot" reset reason. This lets bring-up
+       proceed on devices whose physical key path is not adapted yet. */
+    if (OneShotAction != POST_ABL_ONESHOT_ANDROID &&
+        OneShotAction != POST_ABL_ONESHOT_ESP) {
+      BootIntoFastboot = TRUE;
+    }
     break;
   case RECOVERY_MODE:
     BootIntoRecovery = TRUE;
