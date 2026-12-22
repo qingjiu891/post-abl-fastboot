@@ -46,7 +46,7 @@
     "wifi_only_no_imei": false,
     "fastboot_hotkey": "vol_down",
     "boot_hw_wdog_guard": true,
-    "supports_no_avb": false,
+    "supports_no_avb": true,
     "has_dataext": false
   },
   "verify": {

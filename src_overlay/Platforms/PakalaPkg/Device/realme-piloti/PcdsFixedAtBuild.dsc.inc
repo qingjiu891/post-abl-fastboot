@@ -9,7 +9,7 @@
   gAndromedaPkgTokenSpaceGuid.PcdPablEarlyVerboseScreenLog|FALSE
   # Route PENDING: conservative non-NO_AVB baseline. Flip only after NO_AVB
   # green/locked path is verified on-device.
-  gQcomTokenSpaceGuid.PcdPablNoAvbSupported|FALSE
+  gQcomTokenSpaceGuid.PcdPablNoAvbSupported|TRUE
   gAndromedaPkgTokenSpaceGuid.PcdBootHwWdogGuard|TRUE
   gAndromedaPkgTokenSpaceGuid.PcdSmbiosSystemBrand|"realme"
   gAndromedaPkgTokenSpaceGuid.PcdSmbiosSystemModel|"RMX5090"
