@@ -135,14 +135,17 @@ def main() -> int:
             f"$(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/{dname}/{file_base}.inf")
         written.append(dname)
 
-    # RawFiles: export from the TARGET firmware itself, keyed by its own FFS
-    # GUID. Naming by GUID guarantees no cross-device panel/config mismatch.
-    # Only use reference GUID->name mapping when the GUID matches exactly
-    # (i.e. the same standard Qualcomm panel config shared across devices).
-    guid_names = atf.rawfile_name_from_guids()
+    # RawFiles: export from the TARGET firmware itself, named by the stock UI
+    # section string (e.g. "Panel_AB849_P_1_A0022_dsc_cmd.xml"). This matches
+    # the EDK2 FILE FREEFORM/SECTION UI registry and runtime panel lookup; the
+    # reference device's panel set differs and must not be copied.
     raw_manifest = []
+    used_names: set[str] = set()
+    inner_raw_blocks: list[tuple[str, str, str]] = []
     for e in entries:
         if e["ftype"] != "FREEFORM":
+            continue
+        if not e["ui"]:
             continue
         payload = None
         for st, b in e["sections"]:
@@ -151,20 +154,16 @@ def main() -> int:
                 break
         if payload is None:
             continue
-        ref_name = guid_names.get(e["guid"])
-        if ref_name:
-            fname = Path(ref_name).name
-        elif payload.startswith(b"BM"):
-            fname = f"logo1_{e['guid'][:8]}.bmp"
-        elif b"HorizontalActive" in payload or b"<Panel" in payload:
-            fname = f"Panel_{e['guid']}.xml"
-        elif payload.lstrip().startswith(b"<?xml") or payload.lstrip().startswith(b"<"):
-            fname = f"raw_{e['guid'][:8]}.xml"
-        else:
-            fname = f"raw_{e['guid'][:8]}.bin"
+        ui = e["ui"].strip()
+        fname = re.sub(r'[\\/:*?"<>|]', "_", ui)
+        if fname in used_names:
+            fname = f"{Path(fname).stem}_{e['guid'][:8]}{Path(fname).suffix}"
+        used_names.add(fname)
         (raw_root / fname).write_bytes(payload)
         raw_manifest.append({"guid": e["guid"], "name": fname, "size": len(payload),
                              "sha256": atf.sha256(payload)})
+        if e["where"] == "inner":
+            inner_raw_blocks.append((e["guid"], ui, fname))
     (out / "RawFiles.manifest.json").write_text(
         json.dumps(raw_manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8", newline="\n")
@@ -215,8 +214,30 @@ def main() -> int:
 
     (out / "DXE.dsc.inc").write_text(filter_vendor_lines(ref_dsc.read_text(encoding="utf-8")),
                                      encoding="utf-8", newline="\n")
-    (out / "DXE.inc").write_text(filter_vendor_lines(ref_inc.read_text(encoding="utf-8")),
-                                 encoding="utf-8", newline="\n")
+    # DXE.inc: keep the reference INF/comment skeleton but regenerate every
+    # FILE FREEFORM rawfile block from the TARGET firmware's own FFS entries
+    # (GUID + UI name + payload file). The reference device's panel set differs
+    # and its RawFiles do not exist on this device.
+    dxe_base: list[str] = []
+    in_file_block = False
+    for line in ref_inc.read_text(encoding="utf-8").splitlines():
+        if re.match(r"\s*FILE\s+\w+\s*=", line):
+            in_file_block = True
+            continue
+        if in_file_block:
+            if line.strip() == "}":
+                in_file_block = False
+            continue
+        dxe_base.append(line)
+    dxe_lines = filter_vendor_lines("\n".join(dxe_base) + "\n").splitlines()
+    for guid, ui, fname in inner_raw_blocks:
+        dxe_lines += [
+            f"  FILE FREEFORM = {guid.upper()} {{",
+            f'    SECTION UI = "{ui}"',
+            f"    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/{fname}",
+            "  }",
+        ]
+    (out / "DXE.inc").write_text("\n".join(dxe_lines) + "\n", encoding="utf-8", newline="\n")
 
     # Prune driver dirs not referenced by the DXE/APRIORI skeletons:
     # verify_rebuilt_images.py treats every .inf under Binaries/ as expected in

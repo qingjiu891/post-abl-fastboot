@@ -78,6 +78,118 @@
     SECTION UI = "logo1.bmp"
     SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/logo1.bmp
   }
+  FILE FREEFORM = B4FEDF4D-8A67-45AB-8131-FBCC321E146F {
+    SECTION UI = "Panel_AA545_P_3_A0005_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AA545_P_3_A0005_dsc_cmd.xml
+  }
+  FILE FREEFORM = 46636C0A-AB87-4D02-8031-62DDDF7E12CD {
+    SECTION UI = "Panel_AC140_P_1_A0002_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AC140_P_1_A0002_dsc_cmd.xml
+  }
+  FILE FREEFORM = E3C1F108-C876-44B3-A2F0-44090D8E8443 {
+    SECTION UI = "Panel_AC140_S_3_A0014_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AC140_S_3_A0014_dsc_cmd.xml
+  }
+  FILE FREEFORM = 5CEBEDE2-4589-46F6-B584-23173C7AE138 {
+    SECTION UI = "Panel_AA569_P_3_A0019_dsc_cmd_evb.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AA569_P_3_A0019_dsc_cmd_evb.xml
+  }
+  FILE FREEFORM = D0EEE2B1-4C43-4DBB-AB80-D5DBFE688A46 {
+    SECTION UI = "Panel_AA569_P_3_A0019_dsc_cmd_evt.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AA569_P_3_A0019_dsc_cmd_evt.xml
+  }
+  FILE FREEFORM = C4FC5D74-E29E-4AE7-A754-F35C5E9E703B {
+    SECTION UI = "Panel_AA569_P_3_A0019_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AA569_P_3_A0019_dsc_cmd.xml
+  }
+  FILE FREEFORM = 0B0AF12B-FDD5-47D1-82C4-6D0DDD8CE4C2 {
+    SECTION UI = "Panel_BF262_P_3_A0021_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_BF262_P_3_A0021_dsc_cmd.xml
+  }
+  FILE FREEFORM = 94BF98F8-B71B-4676-97A7-CDE898026F0F {
+    SECTION UI = "Panel_AB849_P_3_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AB849_P_3_dsc_cmd.xml
+  }
+  FILE FREEFORM = 537D2D80-50F1-4530-BA50-8882D3291AC9 {
+    SECTION UI = "Panel_AB849_P_1_A0022_dsc_cmd_t0evt.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AB849_P_1_A0022_dsc_cmd_t0evt.xml
+  }
+  FILE FREEFORM = C4804C9B-F528-452E-AF13-3EFCA6ED4219 {
+    SECTION UI = "Panel_AB849_P_1_A0022_dsc_cmd_bigdc.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AB849_P_1_A0022_dsc_cmd_bigdc.xml
+  }
+  FILE FREEFORM = 81B1B590-0BE6-4065-94DF-593C907ADA6F {
+    SECTION UI = "Panel_AB849_P_1_A0022_dsc_cmd_smalldc.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AB849_P_1_A0022_dsc_cmd_smalldc.xml
+  }
+  FILE FREEFORM = 1F1AFE95-C0C2-4A6E-B7D4-2401328CBC23 {
+    SECTION UI = "Panel_AB849_P_1_A0022_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AB849_P_1_A0022_dsc_cmd.xml
+  }
+  FILE FREEFORM = FB3D0BB0-457D-489A-94E6-10775884E601 {
+    SECTION UI = "Panel_AB849_P_3_dsc_cmd_evt.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AB849_P_3_dsc_cmd_evt.xml
+  }
+  FILE FREEFORM = A55B9759-C2FA-4B49-8426-0ECA7803ADC6 {
+    SECTION UI = "Panel_AB849_P_3_dsc_cmd_dvt.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AB849_P_3_dsc_cmd_dvt.xml
+  }
+  FILE FREEFORM = 67E024C9-886A-4C8C-B366-15106D740D21 {
+    SECTION UI = "Panel_AA590_P_3_A0020_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AA590_P_3_A0020_dsc_cmd.xml
+  }
+  FILE FREEFORM = 8612D2FB-7FC7-479E-833F-91028F691E5C {
+    SECTION UI = "sprconfig_dsi_panel_AC140_S_3_A0014_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/sprconfig_dsi_panel_AC140_S_3_A0014_dsc_cmd.xml
+  }
+  FILE FREEFORM = 32491FFD-9E7F-4736-9B57-242E360789F2 {
+    SECTION UI = "Panel_AE035_P_3_A0020_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AE035_P_3_A0020_dsc_cmd.xml
+  }
+  FILE FREEFORM = BE71899C-4836-480E-BD9D-A1371936774E {
+    SECTION UI = "Panel_csot_nt36532_2120_3000_dual_dsc_144hz_vid.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_csot_nt36532_2120_3000_dual_dsc_144hz_vid.xml
+  }
+  FILE FREEFORM = C39B63F5-22AD-4B93-B277-526E6110264A {
+    SECTION UI = "Panel_XN242_P_D_A0024_dsc_vid.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_XN242_P_D_A0024_dsc_vid.xml
+  }
+  FILE FREEFORM = 6810897B-B490-4695-8318-0A227B09EBEA {
+    SECTION UI = "Panel_AA594_P_7_A0020_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AA594_P_7_A0020_dsc_cmd.xml
+  }
+  FILE FREEFORM = 8F8E5EB8-771F-46FC-8A64-D7BD497A6AA6 {
+    SECTION UI = "Panel_AC218_P_3_A0019_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AC218_P_3_A0019_dsc_cmd.xml
+  }
+  FILE FREEFORM = F31BFCFC-7FB1-444B-86F2-8FB071B67037 {
+    SECTION UI = "sprconfig_dsi_panel_AC218_P_3_A0019_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/sprconfig_dsi_panel_AC218_P_3_A0019_dsc_cmd.xml
+  }
+  FILE FREEFORM = 8C7C8D37-5A54-46B3-A2E4-58E842F2DB9C {
+    SECTION UI = "sprconfig_dsi_panel_AA594_P_7_A0020_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/sprconfig_dsi_panel_AA594_P_7_A0020_dsc_cmd.xml
+  }
+  FILE FREEFORM = A912AC5F-B005-4179-BB5B-CBA564035E1B {
+    SECTION UI = "Panel_AA605_P_7_A0020_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AA605_P_7_A0020_dsc_cmd.xml
+  }
+  FILE FREEFORM = 866963A5-44EA-4CD9-B962-A898DC591266 {
+    SECTION UI = "Panel_AE096_P_7_A0020_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AE096_P_7_A0020_dsc_cmd.xml
+  }
+  FILE FREEFORM = 06EA4A94-C4C7-4FD5-B8FF-DBE312274AC3 {
+    SECTION UI = "Panel_AE096_P_3_A0033_dsc_cmd.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AE096_P_3_A0033_dsc_cmd.xml
+  }
+  FILE FREEFORM = 6A88D9DA-93DF-42F1-972D-6D23D4B67002 {
+    SECTION UI = "Panel_AE096_P_3_A0033_dsc_cmd_dvt02.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AE096_P_3_A0033_dsc_cmd_dvt02.xml
+  }
+  FILE FREEFORM = 7D36A875-1A33-4240-98B4-C292DE3FEB15 {
+    SECTION UI = "Panel_AE096_P_3_A0033_dsc_cmd_dvt03.xml"
+    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_AE096_P_3_A0033_dsc_cmd_dvt03.xml
+  }
   FILE FREEFORM = 8CAE2C55-FC5A-410B-812B-8CA22F572F36 {
     SECTION UI = "Panel_truly_wqxga_dsc_cmd.xml"
     SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_truly_wqxga_dsc_cmd.xml
@@ -298,10 +410,6 @@
     SECTION UI = "Panel_nt37801_120hz_wqhd_plus_dsc_vid_demura_nspr.xml"
     SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_nt37801_120hz_wqhd_plus_dsc_vid_demura_nspr.xml
   }
-  FILE FREEFORM = 5C08BDFE-4A09-4140-8F73-C7F73C530C3C {
-    SECTION UI = "sprconfig_nt37801_120hz_fhd_plus_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/sprconfig_nt37801_120hz_fhd_plus_dsc_cmd.xml
-  }
   FILE FREEFORM = 37444EDE-BFB1-408E-BB28-2547D983A35E {
     SECTION UI = "Panel_sec_nt37801_120hz_wqhd_plus_dsc_cmd_nspr.xml"
     SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_sec_nt37801_120hz_wqhd_plus_dsc_cmd_nspr.xml
@@ -325,90 +433,6 @@
   FILE FREEFORM = 03E9256F-E621-48D8-8576-7E3B4FCF2D41 {
     SECTION UI = "PanelSimConfig.csv"
     SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/PanelSimConfig.csv
-  }
-  FILE FREEFORM = B80E7B3E-D3C1-4820-98C4-7B962139B637 {
-    SECTION UI = "Panel_O1_42_02_0a_ltpo_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_O1_42_02_0a_ltpo_dsc_cmd.xml
-  }
-  FILE FREEFORM = 3B0BE7D1-1BB8-4ED0-B107-13D6E9145A60 {
-    SECTION UI = "Panel_O1_38_0c_0b_ltpo_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_O1_38_0c_0b_ltpo_dsc_cmd.xml
-  }
-  FILE FREEFORM = 3DD1276A-1A58-468D-A82C-1E7C90ECE62B {
-    SECTION UI = "Panel_O2_42_02_0a_ltpo_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_O2_42_02_0a_ltpo_dsc_cmd.xml
-  }
-  FILE FREEFORM = 9136A67A-889A-4CC4-BF54-AE72045DBAD0 {
-    SECTION UI = "sprconfig_o2_42_02_0a_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/sprconfig_o2_42_02_0a_dsc_cmd.xml
-  }
-  FILE FREEFORM = C46B938F-BC2F-49D9-8616-3478671411B0 {
-    SECTION UI = "Panel_O3_36_02_0b_ltpo_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_O3_36_02_0b_ltpo_dsc_cmd.xml
-  }
-  FILE FREEFORM = B8FD1807-702F-8ED0-242A-9E50B35D8941 {
-    SECTION UI = "Panel_O3_42_0d_0a_ltpo_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_O3_42_0d_0a_ltpo_dsc_cmd.xml
-  }
-  FILE FREEFORM = F904D692-D0A9-80D2-C887-729F7F3B2815 {
-    SECTION UI = "sprconfig_o3_42_0d_0a_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/sprconfig_o3_42_0d_0a_dsc_cmd.xml
-  }
-  FILE FREEFORM = 18546BFE-98CC-4ED6-A507-C2E01E6FF822 {
-    SECTION UI = "sprconfig_o3_36_02_0b_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/sprconfig_o3_36_02_0b_dsc_cmd.xml
-  }
-  FILE FREEFORM = 8C942158-6502-4640-B215-B17C9129713D {
-    SECTION UI = "Panel_O11U_42_02_0a_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_O11U_42_02_0a_dsc_cmd.xml
-  }
-  FILE FREEFORM = C31EA596-5578-41AF-B9EC-B545E887A4C5 {
-    SECTION UI = "Panel_O11U_42_02_0b_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_O11U_42_02_0b_dsc_cmd.xml
-  }
-  FILE FREEFORM = 158F68BE-4B5D-4922-9020-2B4DA53F6E8F {
-    SECTION UI = "Panel_O8_42_02_0a_prim_ltpo_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_O8_42_02_0a_prim_ltpo_dsc_cmd.xml
-  }
-  FILE FREEFORM = A1EFD129-E968-4A3B-A106-C5C3EA2F6573 {
-    SECTION UI = "Panel_O8_42_02_0a_sec_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_O8_42_02_0a_sec_dsc_cmd.xml
-  }
-  FILE FREEFORM = 0D2F9CF6-5B7C-4260-A30F-1405F7886888 {
-    SECTION UI = "Panel_O18_38_0c_0a_prim_ltpo_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_O18_38_0c_0a_prim_ltpo_dsc_cmd.xml
-  }
-  FILE FREEFORM = 4BE063C2-2FCB-45D2-B742-A36B6541BB25 {
-    SECTION UI = "Panel_O18_42_02_0a_sec_ltpo_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_O18_42_02_0a_sec_ltpo_dsc_cmd.xml
-  }
-  FILE FREEFORM = E7381B58-3D5E-9B36-E4C9-A98CBC11D120 {
-    SECTION UI = "Panel_P81_42_02_0a_dualdsi_dsc_vid.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_P81_42_02_0a_dualdsi_dsc_vid.xml
-  }
-  FILE FREEFORM = 9AC4EC23-7D79-4EA3-AA66-E97053B9A348 {
-    SECTION UI = "Panel_P81_35_02_0b_dualdsi_dsc_vid.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_P81_35_02_0b_dualdsi_dsc_vid.xml
-  }
-  FILE FREEFORM = 955F3571-4FA8-433F-837D-E435E1A82AEC {
-    SECTION UI = "Panel_P11_42_0d_0a_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_P11_42_0d_0a_dsc_cmd.xml
-  }
-  FILE FREEFORM = 2774E4AA-3D00-11F0-A0E3-AF1255928104 {
-    SECTION UI = "Panel_P11_42_02_0b_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_P11_42_02_0b_dsc_cmd.xml
-  }
-  FILE FREEFORM = 31E04722-3D00-11F0-8E32-9F9CC4F9B6A8 {
-    SECTION UI = "Panel_P11_42_0d_0a_p00_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_P11_42_0d_0a_p00_dsc_cmd.xml
-  }
-  FILE FREEFORM = C791CFBA-63E4-11F0-99B9-F3021A5C3491 {
-    SECTION UI = "Panel_P11_42_0d_0a_p10_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_P11_42_0d_0a_p10_dsc_cmd.xml
-  }
-  FILE FREEFORM = 6FC7379B-B9E8-41C4-B07D-E717EC9513C5 {
-    SECTION UI = "Panel_P12X_42_02_0a_dsc_cmd.xml"
-    SECTION RAW = $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/RawFiles/Panel_P12X_42_02_0a_dsc_cmd.xml
   }
   FILE FREEFORM = 21E9BDD9-6C3F-4F10-84A5-BBEC322741F1 {
     SECTION UI = "uefipil.cfg"
