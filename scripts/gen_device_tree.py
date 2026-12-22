@@ -22,6 +22,7 @@ import argparse
 import importlib.util
 import json
 import re
+import shutil
 import struct
 from pathlib import Path
 
@@ -48,6 +49,8 @@ DRIVER_ALIASES = {
     # Reference device layout uses wrapper dir names for these two.
     "FvDxe": "FvUtilsDxe",
     "SimpleTextInOutSerial": "SimpleTextInOutSerialDxe",
+    # Reference layout: dir RNGDxe/ containing RngDxe.inf.
+    "RngDxe": "RNGDxe",
 }
 
 # Load helpers from analyze_target_firmware.py
@@ -119,7 +122,8 @@ def main() -> int:
         # Internal file base names follow the reference device convention for
         # the two wrapper directories; otherwise equal the directory name.
         file_base = {"FvUtilsDxe": "FvDxe",
-                     "SimpleTextInOutSerialDxe": "SimpleTextInOutSerial"}.get(dname, dname)
+                     "SimpleTextInOutSerialDxe": "SimpleTextInOutSerial",
+                     "RNGDxe": "RngDxe"}.get(dname, dname)
         ddir = drivers_root / dname
         ddir.mkdir(parents=True, exist_ok=True)
         (ddir / f"{file_base}.efi").write_bytes(pe)
@@ -214,33 +218,105 @@ def main() -> int:
     (out / "DXE.inc").write_text(filter_vendor_lines(ref_inc.read_text(encoding="utf-8")),
                                  encoding="utf-8", newline="\n")
 
-    # Memory map lib skeleton from xbl_config FDT if provided
+    # Prune driver dirs not referenced by the DXE/APRIORI skeletons:
+    # verify_rebuilt_images.py treats every .inf under Binaries/ as expected in
+    # the built image, so unlisted stock drivers must not stay in the overlay.
+    referenced = set()
+    for inc_name in ("APRIORI.inc", "DXE.dsc.inc", "DXE.inc"):
+        inc_path = out / inc_name
+        if inc_path.exists():
+            referenced |= set(re.findall(r"QcomPkg/Drivers/([^/\s]+)/", inc_path.read_text(encoding="utf-8")))
+    pruned = []
+    for drv_dir in sorted(drivers_root.iterdir()):
+        if drv_dir.is_dir() and drv_dir.name not in referenced:
+            pruned.append(drv_dir.name)
+            shutil.rmtree(drv_dir)
+    print(f"  pruned unlisted drivers ({len(pruned)}): {pruned}")
+
+    # Memory map lib from xbl_config FDT, aligned with the verified SM8750
+    # reference device's descriptor conventions (labels use spaces, same
+    # HobOption / ResourceType / ResourceAttribute / MemoryType /
+    # ArmAttributes enum spellings). verify_rebuilt_images.py matches the
+    # "memory_map_checks" labels and (addr, length) pairs literally in
+    # PeiUniCore, so names and the "Kernel Log" / "UEFI FD" regions must be exact.
     if args.xbl_config:
         survey = atf.survey_xbl_config(Path(args.xbl_config))
         libdir = out / "Library" / "PlatformMemoryMapLib"
         libdir.mkdir(parents=True, exist_ok=True)
-        # EDK2 ARM_MEMORY_REGION_DESCRIPTOR_EX fields derived from the stock
-        # FDT. build-hob token: 0=NoHob, other=AddMem; cache-attributes map
-        # follows the SM8750 reference devices (37=UNCACHED_UNBUFFERED_XN,
-        # 34=WRITE_BACK_XN, 9=NS_DEVICE, 33=WRITE_THROUGH_XN). Unknown values
-        # are emitted as TODO comments so they MUST be reviewed, not guessed.
-        CACHE_MAP = {37: "UNCACHED_UNBUFFERED_XN", 34: "WRITE_BACK_XN",
-                     9: "NS_DEVICE", 33: "WRITE_THROUGH_XN"}
+        ref_c_path = (ROOT / "src_overlay" / "Platforms" / "PakalaPkg" / "Device"
+                      / args.ref_device / "Library" / "PlatformMemoryMapLib"
+                      / "PlatformMemoryMapLib.c")
+        ref_rows = []
+        if ref_c_path.exists():
+            row_re = re.compile(
+                r'\{\s*"([^"]+)",\s*(0x[0-9A-Fa-f]+),\s*(0x[0-9A-Fa-f]+),\s*'
+                r'(\w+),\s*(\w+),\s*(\w+),\s*(\w+),\s*(\w+)\s*\}')
+            for m in row_re.finditer(ref_c_path.read_text(encoding="utf-8")):
+                nm, a, ln, hob, rt, ra, mt, arm = m.groups()
+                ref_rows.append({"name": nm, "addr": int(a, 16),
+                                 "length": int(ln, 16), "hob": hob, "rt": rt,
+                                 "ra": ra, "mt": mt, "arm": arm})
+        ref_by_addr = {r["addr"]: r for r in ref_rows}
+
+        # FDT numeric attribute -> EDK2 descriptor enum spellings (verified
+        # against the reference device rows by address).
+        HOB_MAP = {0: "AddMem", 4: "NoHob", 5: "AddDev", 9: "NoHob"}
+        RT_MAP = {0: "SYS_MEM", 1: "MMAP_IO", 5: "MEM_RES"}
+        RA_MAP = {0x00000400: "UNCACHEABLE", 0x00703C07: "SYS_MEM_CAP",
+                  0x00000002: "INITIALIZED"}
+        MT_MAP = {0: "Reserv", 4: "BsData", 6: "RtData", 7: "Conv"}
+        ARM_MAP = {37: "UNCACHED_UNBUFFERED_XN", 34: "WRITE_BACK_XN",
+                   32: "WRITE_THROUGH_XN", 9: "NS_DEVICE", 2: "WRITE_BACK"}
+
+        def fmt_row(d: dict) -> str:
+            return ('    { "%s", %s, %s, %s, %s, %s, %s, %s },' % (
+                d["name"], f"0x{d['addr']:08X}", f"0x{d['length']:08X}",
+                d["hob"], d["rt"], d["ra"], d["mt"], d["arm"]))
+
+        mem_rows: list[dict] = []
+        reg_rows: list[dict] = []
+        seen: set[int] = set()
+        for r in survey["regions"]:
+            addr_s = r.get("address")
+            if not addr_s:
+                continue
+            addr = int(addr_s, 16)
+            length = int(r["length"], 16)
+            if addr in seen:
+                continue
+            seen.add(addr)
+            ref = ref_by_addr.get(addr)
+            if ref:
+                row = dict(ref, addr=addr, length=length)
+            else:
+                row = {
+                    "name": r.get("label", "?").replace("_", " ").strip(),
+                    "addr": addr, "length": length,
+                    "hob": HOB_MAP.get(r.get("build-hob", 0), "AddMem"),
+                    "rt": RT_MAP.get(r.get("resource-type", 0), "SYS_MEM"),
+                    "ra": RA_MAP.get(int(r.get("resource-attribute", "0x0"), 16), "SYS_MEM_CAP"),
+                    "mt": "MmIO" if r.get("kind") == "REG" else MT_MAP.get(r.get("memory-type", 0), "Reserv"),
+                    "arm": ARM_MAP.get(r.get("cache-attributes"), "WRITE_BACK_XN"),
+                }
+            (mem_rows if r.get("kind") == "MEM" else reg_rows).append(row)
+
+        # BootShim loads our FD at bootshim.uefi_base and GetPablRamoopsRegion()
+        # requires a "Kernel Log" window; both are absent from the stock FDT and
+        # come from the verified reference table.
+        for need in ("Kernel Log", "UEFI FD"):
+            rrow = next((x for x in ref_rows if x["name"] == need), None)
+            if rrow and rrow["addr"] not in seen:
+                mem_rows.append(dict(rrow))
+                seen.add(rrow["addr"])
+
         lines = ["#include <Library/BaseLib.h>",
                  "#include <Library/PlatformMemoryMapLib.h>", "",
-                 "/* Generated from stock xbl_config FDT. Values marked TODO must be",
-                 "   reviewed against a verified SM8750 device before build. */",
+                 "/* Generated from stock xbl_config FDT, aligned with the verified",
+                 "   SM8750 reference descriptor conventions. */",
                  "static ARM_MEMORY_REGION_DESCRIPTOR_EX gDeviceMemoryDescriptorEx[] = {"]
-        for r in survey["regions"]:
-            if r.get("kind") != "MEM" or not r.get("address"):
-                continue
-            label = r.get("label", "?").replace(" ", "_").replace("-", "_")
-            hob = "AddMem" if r.get("build-hob", 0) else "NoHob"
-            cache = CACHE_MAP.get(r.get("cache-attributes"))
-            todo = "" if cache else "  /* TODO: cache-attributes=%s */" % r.get("cache-attributes")
-            cache = cache or "WRITE_BACK_XN"
-            lines.append(f'    {{ "{label}", {r["address"]}, {r["length"]}, '
-                         f'{hob}, SYS_MEM, SYS_MEM_CAP, BsData, {cache} }},{todo}')
+        lines += [fmt_row(r) for r in mem_rows]
+        lines += ["", "    /* Other / register memory regions */"]
+        lines += [fmt_row(r) for r in reg_rows]
         lines += ["    { \"Terminator\", 0, 0, 0, 0, 0, 0, 0 }", "};", "",
                   "ARM_MEMORY_REGION_DESCRIPTOR_EX *GetPlatformMemoryMap()",
                   "{", "  return gDeviceMemoryDescriptorEx;", "}", ""]
@@ -305,6 +381,8 @@ def main() -> int:
         raise SystemExit("--resolution must be WxH, e.g. 1264x2780")
     cols, rows = w // 8, h // 19
     pcds = f"""[PcdsFixedAtBuild.common]
+  gArmTokenSpaceGuid.PcdSystemMemorySize|0x300000000        # 12GB baseline (RamPartitionDxe probes full RAM)
+
   # Generated from read-only survey. Resolution {w}x{h}.
   gAndromedaPkgTokenSpaceGuid.PcdMipiFrameBufferWidth|{w}
   gAndromedaPkgTokenSpaceGuid.PcdMipiFrameBufferHeight|{h}

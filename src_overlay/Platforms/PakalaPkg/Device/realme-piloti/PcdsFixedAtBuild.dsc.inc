@@ -1,4 +1,6 @@
 [PcdsFixedAtBuild.common]
+  gArmTokenSpaceGuid.PcdSystemMemorySize|0x300000000        # 12GB baseline (RamPartitionDxe probes full RAM)
+
   # Generated from read-only survey. Resolution 1264x2780.
   gAndromedaPkgTokenSpaceGuid.PcdMipiFrameBufferWidth|1264
   gAndromedaPkgTokenSpaceGuid.PcdMipiFrameBufferHeight|2780
