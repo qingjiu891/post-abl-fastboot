@@ -343,15 +343,15 @@ def main() -> int:
                   "{", "  return gDeviceMemoryDescriptorEx;", "}", ""]
         (libdir / "PlatformMemoryMapLib.c").write_text(
             "\n".join(lines), encoding="utf-8", newline="\n")
-        (libdir / "PlatformMemoryMapLib.inf").write_text(
-            "[Defines]\n  INF_VERSION = 0x0001001B\n"
-            "  BASE_NAME = PlatformMemoryMapLib\n"
-            "  FILE_GUID = 00000000-0000-0000-0000-000000000000\n"
-            "  MODULE_TYPE = BASE\n  VERSION_STRING = 1.0\n  LIBRARY_CLASS = PlatformMemoryMapLib\n"
-            "\n[Sources]\n  PlatformMemoryMapLib.c\n"
-            "\n[Packages]\n  MdePkg/MdePkg.dec\n  ArmPkg/ArmPkg.dec\n"
-            "\n[LibraryClasses]\n  BaseLib\n",
-            encoding="utf-8", newline="\n")
+        # Reuse the reference library INF verbatim: it declares the exact
+        # packages (AndromedaPkg etc.) that provide Library/PlatformMemoryMapLib.h
+        # and the canonical FILE_GUID expected by the build.
+        ref_mm_inf = (ROOT / "src_overlay" / "Platforms" / "PakalaPkg" / "Device"
+                      / args.ref_device / "Library" / "PlatformMemoryMapLib"
+                      / "PlatformMemoryMapLib.inf")
+        if ref_mm_inf.exists():
+            (libdir / "PlatformMemoryMapLib.inf").write_text(
+                ref_mm_inf.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
 
     # PlatformConfigurationMapLib from the stock xbl_config int_param survey.
     # Post-ABL requires multithreading/display-thread/logfs-sync INTERNAL
