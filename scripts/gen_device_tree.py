@@ -446,6 +446,24 @@ def main() -> int:
             (dtbdir / f"android-{args.device.split('-')[-1]}.dtb").write_bytes(vb[idx:idx + ts])
             print(f"  DTB extracted: {ts} bytes")
 
+    # Shared platform assets required by Pakala.fdf / ACPI.inc:
+    #   ACPI/DSDT.aml                       (identical across all SM8750 devices)
+    #   DeviceTreeBlob/Linux/linux-<x>.dtb  (72-byte minimal placeholder FDT,
+    #                                        BLD_*_FDT == "<device>.dtb")
+    ref_dev = (ROOT / "src_overlay" / "Platforms" / "PakalaPkg" / "Device"
+               / args.ref_device)
+    acpi_src = ref_dev / "ACPI" / "DSDT.aml"
+    if acpi_src.exists():
+        (out / "ACPI").mkdir(parents=True, exist_ok=True)
+        (out / "ACPI" / "DSDT.aml").write_bytes(acpi_src.read_bytes())
+    suffix = args.device.split("-")[-1]
+    linux_dtb_dir = out / "DeviceTreeBlob" / "Linux"
+    linux_dtb_dir.mkdir(parents=True, exist_ok=True)
+    ref_linux_dtb = next((ref_dev / "DeviceTreeBlob" / "Linux").glob("linux-*.dtb"), None)
+    if ref_linux_dtb is not None:
+        (linux_dtb_dir / f"linux-{suffix}.dtb").write_bytes(ref_linux_dtb.read_bytes())
+    print("  ACPI DSDT + Linux placeholder DTB staged")
+
     print(f"Generated device tree at {out}")
     print(f"  drivers: {len(written)}  rawfiles: {len(list(raw_root.iterdir()))}")
     print(f"  APRIORI lines: {len(apr_lines)}")
